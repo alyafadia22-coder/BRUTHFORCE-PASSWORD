@@ -1,37 +1,29 @@
 # ANIMASI BRUTE FORCE
 
-Website pembelajaran interaktif untuk memahami cara kerja algoritma **Brute Force** melalui simulasi pencarian kombinasi password contoh.
+Website pembelajaran interaktif untuk memahami algoritma **Brute Force** melalui simulasi pencarian kombinasi password contoh.
 
-## Fitur pembelajaran
-- Animasi kandidat karakter yang diperiksa satu per satu.
-- Input password contoh dengan batas aman maksimal 3 karakter.
-- Simulasi alfabet edukasi tetap: huruf `a`, `b`, dan `c`.
-- Pilihan kecepatan: pelan, normal, dan cepat.
-- Tombol mulai, jeda, lanjut, dan ulangi.
-- Penghitung percobaan, waktu, dan total kemungkinan.
-- Jejak percobaan serta indikator kemajuan.
-- Visualisasi pertumbuhan jumlah kombinasi berdasarkan panjang password.
-- Penjelasan tahapan algoritma dan kesimpulan keamanan.
+## Fitur
+- Pengguna dapat memasukkan password contoh sendiri, termasuk huruf besar, huruf kecil, angka, simbol, dan spasi.
+- Batas input demo maksimal 4 karakter agar simulasi tetap ringan.
+- Alfabet percobaan dibentuk dari karakter unik yang ada pada contoh yang dimasukkan.
+- Animasi kandidat, pilihan kecepatan, mulai, jeda, lanjut, dan ulangi.
+- Penghitung percobaan, waktu, total kombinasi, dan jejak percobaan.
+- Penjelasan tahapan algoritma dan pertumbuhan jumlah kombinasi.
 
 ## Cara menjalankan
-1. Buka file `index.html` atau pilih **Raw** untuk menjalankannya secara lokal.
-2. Masukkan password contoh yang hanya terdiri dari huruf `a`, `b`, dan `c`, maksimal 3 karakter.
-3. Pilih kecepatan animasi.
-4. Klik **Mulai**, lalu amati kandidat, jumlah percobaan, waktu, dan jejaknya.
-5. Gunakan **Jeda**, **Lanjut**, atau **Ulangi** untuk mengendalikan simulasi.
+1. Buka website melalui GitHub Pages atau jalankan `index.html` di browser.
+2. Masukkan teks contoh 1–4 karakter. Boleh memakai huruf, angka, simbol, atau spasi.
+3. Pilih kecepatan animasi, lalu klik **Mulai**.
+4. Amati kandidat yang diperiksa, jumlah percobaan, dan waktu.
 
-## Menampilkan melalui GitHub Pages
-1. Buka **Settings** pada repository.
-2. Pilih **Pages**.
-3. Pada bagian **Build and deployment**, pilih **Deploy from a branch**.
-4. Pilih branch **main** dan folder **/(root)**.
-5. Klik **Save**. Setelah proses publikasi selesai, alamat website akan tampil pada halaman Pages.
+## Catatan cara kerja demo
+Agar demo dapat menerima berbagai karakter tanpa menghasilkan ruang pencarian yang sangat besar, simulasi menggunakan kumpulan karakter unik yang terdapat di dalam teks contoh. Contohnya, untuk teks `aA7`, alfabet demo adalah `a`, `A`, dan `7`, sehingga jumlah kandidatnya adalah 3³ = 27. Ini merupakan penyederhanaan pembelajaran, bukan gambaran penuh serangan terhadap sistem sungguhan.
 
-## Konsep algoritma
-Brute Force mencoba kandidat solusi secara sistematis sampai kandidat cocok dengan nilai contoh. Jika alfabet memiliki 3 karakter, jumlah kemungkinan untuk panjang 1, 2, dan 3 berturut-turut adalah 3, 9, dan 27. Secara umum, ruang kemungkinan bertumbuh secara eksponensial terhadap panjang input.
+## GitHub Pages
+Repository ini menggunakan GitHub Pages. Jika sumber publikasi sudah diatur melalui GitHub Actions, perubahan akan dipublikasikan setelah workflow selesai.
 
-## Batasan dan keamanan
-Proyek ini merupakan simulasi edukasi lokal di browser. Alfabet dibatasi pada `a`, `b`, dan `c`, dengan panjang maksimal 3 karakter. Aplikasi hanya membandingkan teks contoh yang dimasukkan pengguna; tidak mengakses akun, formulir login, jaringan, layanan pihak ketiga, atau password sungguhan. Jangan masukkan kredensial asli.
+## Keamanan
+Gunakan hanya teks contoh buatan sendiri. Jangan masukkan password akun, PIN, atau kredensial asli. Simulasi berjalan lokal di browser dan tidak mengakses akun, jaringan, layanan login, maupun sistem pihak ketiga.
 
 ---
 **ANIMASI BRUTE FORCE** · Media pembelajaran algoritma dan keamanan password
