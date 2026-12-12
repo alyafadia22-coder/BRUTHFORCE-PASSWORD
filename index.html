@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulasi Brute Force | Edukasi Keamanan Password</title>
+<style>
+:root{--bg:#f5efe6;--paper:#fffaf2;--ink:#38291f;--muted:#806d5d;--brown:#79543b;--tan:#c49a6c;--line:#e7d8c5;--accent:#a66a3f;--green:#52765a;--red:#b75b4b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#ead9c4 0,transparent 34%),var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif}
+header{padding:34px 20px 24px;text-align:center;background:linear-gradient(135deg,#4b3427,#79543b);color:#fff8ee}
+header .tag{display:inline-block;border:1px solid #d8b995;border-radius:99px;padding:6px 12px;font-size:12px;letter-spacing:1.4px;color:#f1d9bd}
+h1{font-size:clamp(28px,5vw,46px);margin:14px 0 8px;letter-spacing:1px}header p{margin:0 auto;max-width:720px;color:#ead8c5;line-height:1.6}
+main{max-width:1100px;margin:28px auto;padding:0 18px 40px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 30px #4a2f1710;margin-bottom:18px}
+.panel h2{font-size:19px;margin:0 0 10px}.intro{color:var(--muted);line-height:1.65;margin:0}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.field{display:flex;flex-direction:column;gap:8px;margin-top:18px}label{font-weight:700;font-size:13px;color:var(--brown)}
+input,select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:15px;outline-color:var(--tan)}
+.hint{font-size:12px;color:var(--muted);line-height:1.5}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}button{border:0;border-radius:10px;padding:11px 17px;font-weight:700;cursor:pointer;font-size:14px;transition:.2s}
+button:hover{transform:translateY(-1px);filter:brightness(1.04)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.primary{background:var(--brown);color:white}.secondary{background:#eadbc8;color:var(--ink)}.danger{background:#f3ded7;color:#853f33}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.stat{background:#f4eadc;border-radius:12px;padding:13px}.stat small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px}.stat strong{display:block;font-size:23px;margin-top:5px;font-variant-numeric:tabular-nums}
+.stage{background:#34271f;color:#fff5e9;border-radius:14px;padding:18px;min-height:195px;display:flex;flex-direction:column;justify-content:space-between}
+.stage small{color:#d5bda4;text-transform:uppercase;letter-spacing:1px;font-size:11px}.guess{font:700 clamp(24px,4vw,38px)/1.3 ui-monospace,monospace;letter-spacing:5px;min-height:50px;overflow-wrap:anywhere}.stage p{color:#e1cdb8;font-size:13px;margin:8px 0 0;line-height:1.5}
+.progress{height:10px;background:#e9ddce;border-radius:99px;overflow:hidden;margin-top:14px}.bar{height:100%;width:0;background:linear-gradient(90deg,#9b704d,#d4ad7f);transition:width .12s}
+.log{height:180px;overflow:auto;background:#2d241e;color:#e9d8c6;border-radius:12px;padding:12px;font:12px/1.8 ui-monospace,monospace}.log div{border-bottom:1px solid #ffffff12;padding:2px 0}.log .hit{color:#b5d7a9}.log .miss{color:#d7b995}
+.note{border-left:4px solid var(--tan);padding:12px 14px;background:#f4eadc;border-radius:0 10px 10px 0;color:#6f5947;line-height:1.6;font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.step{padding:14px;background:#f5ecdf;border-radius:12px}.step b{display:block;margin-bottom:5px;color:var(--brown)}.step span{font-size:13px;line-height:1.5;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 20px 28px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<header><span class="tag">INTERACTIVE LEARNING • CYBER SECURITY</span><h1>SIMULASI BRUTE FORCE</h1><p>Pelajari bagaimana metode Brute Force mencoba berbagai kemungkinan karakter sampai menemukan kombinasi yang cocok. Simulasi ini berjalan lokal di browser dan hanya menggunakan contoh password.</p></header>
+<main>
+<section class="panel">
+<h2>01 / Atur Simulasi</h2><p class="intro">Masukkan password contoh yang ingin dicari. Pilih jenis karakter dan kecepatan simulasi, lalu jalankan prosesnya.</p>
+<div class="grid">
+<div>
+<div class="field"><label for="target">PASSWORD CONTOH</label><input id="target" type="text" value="cat" maxlength="4" autocomplete="off" spellcheck="false"><span class="hint">Maksimal 4 karakter. Gunakan huruf kecil atau angka sesuai pilihan karakter.</span></div>
+<div class="field"><label for="charset">KARAKTER YANG DICOBA</label><select id="charset"><option value="abc">Huruf kecil a–z</option><option value="ab01">Huruf kecil a–z dan angka 0–9</option><option value="ab">Huruf a, b, c saja (demo singkat)</option></select></div>
+<div class="field"><label for="speed">KECEPATAN</label><select id="speed"><option value="slow">Pelan</option><option value="normal" selected>Normal</option><option value="fast">Cepat</option></select></div>
+<div class="actions"><button class="primary" id="start">▶ Mulai Simulasi</button><button class="secondary" id="pause" disabled>Ⅱ Jeda</button><button class="danger" id="reset">↻ Ulangi</button></div>
+</div>
+<div>
+<div class="stage"><div><small>Kombinasi yang sedang dicoba</small><div class="guess" id="guess">•••</div></div><div><small id="status">MENUNGGU SIMULASI</small><p id="message">Tekan tombol mulai untuk melihat proses pencarian kombinasi.</p></div></div>
+<div class="stats"><div class="stat"><small>Percobaan</small><strong id="attempts">0</strong></div><div class="stat"><small>Waktu</small><strong id="elapsed">0.0s</strong></div><div class="stat"><small>Panjang</small><strong id="length">3</strong></div></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+</div>
+</div>
+</section>
+<section class="panel"><h2>02 / Jejak Percobaan</h2><p class="intro" style="margin-bottom:12px">Daftar ini memperlihatkan beberapa kombinasi terakhir yang diperiksa oleh simulasi.</p><div class="log" id="log" aria-live="polite"><div>Menunggu proses dimulai...</div></div></section>
+<section class="panel"><h2>03 / Bagaimana Brute Force Bekerja?</h2><p class="intro">Brute Force adalah metode pemecahan masalah dengan mencoba semua kemungkinan solusi secara sistematis sampai solusi yang benar ditemukan.</p>
+<div class="steps"><div class="step"><b>1. Membuat kombinasi</b><span>Sistem menyusun kandidat dari karakter yang tersedia.</span></div><div class="step"><b>2. Memeriksa satu per satu</b><span>Setiap kandidat dibandingkan dengan password contoh.</span></div><div class="step"><b>3. Berhenti saat cocok</b><span>Jika kandidat sama, simulasi berhenti dan hasil ditampilkan.</span></div></div>
+</section>
+<section class="panel"><h2>04 / Kesimpulan</h2><div class="note">Semakin panjang password dan semakin banyak variasi karakter, semakin banyak kemungkinan yang harus diperiksa. Karena itu, password yang panjang dan unik lebih sulit ditebak. Simulasi ini hanya demonstrasi konsep pada teks contoh, bukan alat untuk menguji akun atau sistem sungguhan.</div></section>
+</main>
+<footer>SIMULASI BRUTE FORCE • Media pembelajaran algoritma dan keamanan password</footer>
+<script>
+const $=id=>document.getElementById(id);
+let timer=null, running=false, paused=false, startedAt=0, elapsedBefore=0, attempts=0, candidates=[], index=0, target='';
+function buildCandidates(chars,len){const out=[];function rec(s){if(s.length===len){out.push(s);return}for(const c of chars)rec(s+c)}rec('');return out}
+function settings(){const chars=$('charset').value==='abc'?'abcdefghijklmnopqrstuvwxyz':$('charset').value==='ab01'?'abcdefghijklmnopqrstuvwxyz0123456789':'abc';return chars}
+function reset(){clearInterval(timer);timer=null;running=false;paused=false;attempts=0;index=0;elapsedBefore=0;candidates=[];$('attempts').textContent='0';$('elapsed').textContent='0.0s';$('bar').style.width='0%';$('guess').textContent='•••';$('status').textContent='MENUNGGU SIMULASI';$('message').textContent='Tekan tombol mulai untuk melihat proses pencarian.';$('log').innerHTML='<div>Menunggu proses dimulai...</div>';$('pause').disabled=true;$('pause').textContent='Ⅱ Jeda';$('start').disabled=false;$('length').textContent=$('target').value.length||0}
+function addLog(text,hit=false){const d=document.createElement('div');d.className=hit?'hit':'miss';d.textContent=text;$('log').prepend(d);while($('log').children.length>35)$('log').lastChild.remove()}
+function finish(found){clearInterval(timer);timer=null;running=false;paused=false;$('pause').disabled=true;$('start').disabled=false;$('status').textContent=found?'PASSWORD DITEMUKAN':'SIMULASI SELESAI';$('message').textContent=found?'Kombinasi cocok ditemukan. Perhatikan jumlah percobaan yang diperlukan.':'Batas percobaan demo tercapai.';$('pause').textContent='Ⅱ Jeda'}
+function tick(){if(!running||paused)return;const batch=$('speed').value==='fast'?100:$('speed').value==='slow'?1:12;for(let n=0;n<batch&&index<candidates.length;n++,index++){const guess=candidates[index];attempts++;$('guess').textContent=guess;$('attempts').textContent=attempts.toLocaleString('id-ID');if(attempts%Math.max(1,Math.floor(batch/2))===0||guess===target)addLog('Coba: '+guess,guess===target);if(guess===target){const elapsed=elapsedBefore+(performance.now()-startedAt)/1000;$('elapsed').textContent=elapsed.toFixed(1)+'s';$('bar').style.width='100%';finish(true);return}}
+const elapsed=elapsedBefore+(performance.now()-startedAt)/1000;$('elapsed').textContent=elapsed.toFixed(1)+'s';$('bar').style.width=Math.min(99,index/candidates.length*100)+'%';if(index>=candidates.length)finish(false)}
+function start(){if(running&&!paused)return; if(paused){paused=false;running=true;startedAt=performance.now();$('pause').textContent='Ⅱ Jeda';$('status').textContent='SEDANG BERJALAN';timer=setInterval(tick,30);return}
+target=$('target').value.trim();const chars=settings();if(!target||target.length>4||[...target].some(c=>!chars.includes(c))){$('status').textContent='INPUT TIDAK SESUAI';$('message').textContent='Pastikan password tidak kosong, maksimal 4 karakter, dan hanya memakai karakter yang dipilih.';return}
+reset();target=$('target').value.trim();candidates=buildCandidates(chars,target.length);$('length').textContent=target.length;$('guess').textContent='...';$('status').textContent='SEDANG BERJALAN';$('message').textContent='Kandidat dibuat dan diperiksa satu per satu.';$('log').innerHTML='';addLog('Mulai pencarian dengan '+chars.length+' jenis karakter.');running=true;startedAt=performance.now();$('start').disabled=true;$('pause').disabled=false;timer=setInterval(tick,30)}
+$('start').addEventListener('click',start);$('pause').addEventListener('click',()=>{if(!running)return;if(!paused){elapsedBefore+=(performance.now()-startedAt)/1000;paused=true;clearInterval(timer);timer=null;$('pause').textContent='▶ Lanjut';$('status').textContent='DIJEDA'}else start()});$('reset').addEventListener('click',reset);$('target').addEventListener('input',()=>{if(!running)$('length').textContent=$('target').value.length});reset();
+</script>
+</body></html>
